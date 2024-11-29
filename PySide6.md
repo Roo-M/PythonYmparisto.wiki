@@ -84,7 +84,7 @@ Asetus löytyy: `Extensions-Pylance-Manage-Python>Analysis: TypeCheckingMode`
 # Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
 label = window.findChild(QtWidgets.QLabel, 'label')
 
-# Trakistetaan että elementti on olemassa
+# Tarkistetaan että elementti on olemassa
 if label != None:
 
     # Muutetaan label-elementin sisältö
