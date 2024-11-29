@@ -72,10 +72,21 @@ statusBar.showMessage('Kaikki hyvin', -1)
 # Määritellään ikkuna näkyväksi, oletuksena kaikki ikkunat ovat piilotettuja
 window.show()
 
-# Ajetaan sovellus, tämä luo tapahtuman käsittelijän (event loop)
+# Ajetaan sovellus, tämä luo tapahtumankäsittelijän (event loop)
 # Python 2 sovelluksissa komento on app.exec_(), tuettu edelleen
 app.exec()
 ```
 
-> :warning: Jos VisualStudio Codessa on koodin analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käytöstä, koodi toimii. Jos tarkistus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä. Asetus löytyy: `Extensions-Pylance-Manage-Python>Analysis: TypeCheckingMode`
+> :warning: Jos VisualStudio Codessa on koodin analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käytöstä, koodi toimii. Jos tarkistus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä.
+Asetus löytyy: `Extensions-Pylance-Manage-Python>Analysis: TypeCheckingMode`
 
+```python
+# Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
+label = window.findChild(QtWidgets.QLabel, 'label')
+
+# Trakistetaan että elementti on olemassa
+if label != None:
+
+    # Muutetaan label-elementin sisältö
+    label.setText('Muutettu tekstiä')
+```
