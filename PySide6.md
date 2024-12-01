@@ -143,3 +143,44 @@ class Ui_MainWindow(object):
 Koodissa määritellään elementtien tyypit ja nimet sekä niiden sijainti ja koko tulevassa ikkunaobjektissa. Esim. `self.pushButton.setGeometry(QRect(160, 20, 75, 23))` määrittelee painikkeen sijainnin: vasemman yläkulman koordinaatit ikkunassa ovat x: 160 px, Y: 20 px, leveys 75 px ja korkeus 23 px. Määritykset tallentuvat luokkaan, jossa on metodi `setupUi`, joka mahdollistaa elementtien käsittelyn. Varsinainen pääohjelma perii tämän luokan ja kutsuu `setupUi`-metodia
 
 Varsinaisessa pääohjelmassa luodaan ikkunaolio. Sen tekemiseen tehdään uusi luokka, joka perii sekä `QMainWindow` että edellisen koodin `Ui_MainWindow` luokat. Tämän luokan konstruktori kutsuu sitten `setupUi`-metodia. Pääohjelma luo sovelluksen `QApplication`-luokasta. Ikkuna on muistettava tehdä näkyväksi, koska Qt:ssa ikkunat ovat oletuksena piilotettuja (hidden). Koodi päättyy tapahtumankäsittelijän (event loop / event handler) käynnistämiseen.
+
+```python
+# PYSIDE6-MALLI SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
+# ==============================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Polkumääritykset
+import sys # Käynnistysargumentit
+
+from PySide6 import QtWidgets # Qt-vimpaimet
+from MainWindow import Ui_MainWindow # Käännetyn käyttöliittymän luokka
+
+# Määritellään luokka, joka perii QMainWindow- ja Ui_MainWindow-luokan
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating main window for the application"""
+    
+    # Määritellään olionmuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+        # Kutsutaan käyttöliittymän muodostusmetodia setupUi
+        self.setupUi(self)
+
+# Luodaan sovellus ja kännistetään se
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+```
+
+Seuraavassa esimerkissä on kokonainen Pythoniksi käännetty käyttöliittymä, jossa on signal-slot-rakenne ja tyylimääritys sekä lisättyjä kommentteja:
+
+```python
+
+```
