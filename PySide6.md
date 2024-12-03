@@ -278,8 +278,8 @@ Kun käytetään Python-koodiksi käännettyjä `.ui`-tiedostoja, vaarana on se,
 
 ```python
 # PYSIDE6-MALLI SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
-# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
-# ==============================================
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (mainWindow_ui.py)
+# ========================================================
 
 # KIRJASTOJEN JA MODUULIEN LATAUKSET
 # ----------------------------------
